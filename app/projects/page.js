@@ -17,7 +17,7 @@ const projects = [
     links: [
       // Files located in: public/music-composition/
       { label: 'Score PDF', url: '/music-composition/Ein-Liebestanz-Finale.pdf', type: 'document' },
-      { label: 'Audio Recording', url: '/project-1/Ein-Liebestanz-Finale-Audio.mp3', type: 'audio' },
+      { label: 'Audio Recording', url: '/music-composition/Ein-Liebestanz-Finale-Audio.mp3', type: 'audio' },
     ],
   },
 
