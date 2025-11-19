@@ -15,11 +15,24 @@ const projects = [
     description:
       'A musical composition and performance piece. This project showcases original work with accompanying documentation and audio recording.',
     links: [
-      // Files located in: public/project-1/
+      // Files located in: public/music-composition/
       { label: 'Score PDF', url: '/music-composition/Ein-Liebestanz-Finale.pdf', type: 'document' },
       { label: 'Audio Recording', url: '/project-1/Ein-Liebestanz-Finale-Audio.mp3', type: 'audio' },
     ],
   },
+
+  {
+    title: 'Omakase at home',
+    description:
+      'My attempts at becoming an Omakase chef, serving a 17-course meal to family and friends. (Basically an excuse to buy an expensive knife)',
+    links: [
+      // Files located in: public/omakase/
+      { label: 'First Omakase Menu', url: '/omakase/Omakase-Menu.pdf', type: 'document' },
+      { label: 'Second Omakase Menu', url: '/omakase/Omakase-Menu-Edition-2.pdf', type: 'document' },
+    ],
+  },
+
+
   // EXAMPLE PROJECTS - Add your own projects below
   // {
   //   title: 'Web Application Development',
@@ -30,16 +43,6 @@ const projects = [
   //     { label: 'Project Report', url: '/project-2/project-report.pdf', type: 'document' },
   //     { label: 'Technical Specs', url: '/project-2/technical-specs.pdf', type: 'document' },
   //     { label: 'Demo Walkthrough', url: '/project-2/demo-audio.mp3', type: 'audio' },
-  //   ],
-  // },
-  // {
-  //   title: 'Data Visualization Dashboard',
-  //   description:
-  //     'An interactive dashboard that transforms complex data into actionable insights through beautiful, intuitive visualizations. Built with a focus on performance and user experience.',
-  //   links: [
-  //     // Place files in public/project-3/
-  //     { label: 'Case Study', url: '/project-3/case-study.pdf', type: 'document' },
-  //     { label: 'Live Demo', url: 'https://your-demo-site.com', type: 'external' },
   //   ],
   // },
 ];

@@ -54,7 +54,7 @@ export default function PDFPreview({ file }) {
           </div>
         }
       >
-        <div className="flex items-center justify-center p-4">
+        <div className="flex items-center justify-center">
           <Page
             pageNumber={1}
             width={300}
