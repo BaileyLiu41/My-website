@@ -43,5 +43,8 @@ next-env.d.ts
 /README_for_me.md
 
 
-# Claude settings 
+# Claude settings
 .claude/
+
+# Windows artifacts
+nul
