@@ -30,7 +30,15 @@ export default function ProjectCard({ title, description, links }) {
         {/* Left side: Content */}
         <div className="flex-1 p-6">
           <h3 className="text-2xl font-semibold text-dark-grey mb-3">{title}</h3>
-          <p className="text-gray-700 mb-4 leading-relaxed">{description}</p>
+          <div className="text-gray-700 mb-4 leading-relaxed space-y-3">
+            {Array.isArray(description) ? (
+              description.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))
+            ) : (
+              <p>{description}</p>
+            )}
+          </div>
 
           {/* Regular Links (Documents and External) */}
           {regularLinks.length > 0 && (
@@ -70,8 +78,10 @@ export default function ProjectCard({ title, description, links }) {
 
         {/* Right side: PDF Preview */}
         {firstPdfUrl && (
-          <div className="lg:w-80 min-h-[300px] lg:min-h-[400px] bg-gradient-to-br from-tea-golden-50 to-tea-golden-100 p-4">
-            <PDFPreview file={firstPdfUrl} />
+          <div className="lg:w-80 bg-gradient-to-br from-tea-golden-50 to-tea-golden-100 p-4 flex flex-col">
+            <div className="self-center">
+              <PDFPreview file={firstPdfUrl} />
+            </div>
           </div>
         )}
       </div>
