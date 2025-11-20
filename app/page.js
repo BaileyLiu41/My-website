@@ -42,7 +42,7 @@ export default function Home() {
           transition={{ duration: 0.5, delay: 0.3 }}
           className="text-xl text-gray-700 leading-relaxed max-w-2xl mx-auto"
         >
-          An Information & Computer Engineering student at the University of Cambridge. I love music, sports, and learning new things.
+          An Information & Computer Engineering student at the University of Cambridge. Most of the time I'm studying lecture material, but when I'm not, I'm exploring new ideas in music, playing rugby, and learning whatever new things that gain my interest. On this website you'll get to know me a little better, and see the things I've been working on.
         </motion.p>
 
         <motion.div
@@ -66,24 +66,19 @@ export default function Home() {
           <h2 className="text-3xl font-bold text-dark-grey mb-6">About Me</h2>
 
           <div className="space-y-4 text-gray-700 leading-relaxed">
-            {/* <p>
-              I'm a creative professional with a passion for innovation and problem-solving. My journey has been shaped
-              by curiosity and a relentless drive to learn and grow.
+            <p>
+              I was born and raised in Auckland, Aotearoa New Zealand, and have sinced moved to the UK for university. 
+            </p>
+              More to come...
+            <p>
+            
             </p>
 
             <p>
-              With a background in [your field], I specialize in [your specialties]. I believe in the power of collaboration
-              and the importance of creating work that makes a positive impact.
             </p>
 
             <p>
-              When I'm not working on projects, you can find me exploring new technologies, reading, or enjoying the
-              outdoors. I'm always excited to connect with like-minded individuals and explore new opportunities.
             </p>
-
-            <p>
-              Feel free to reach out if you'd like to collaborate, chat about ideas, or just say hello!
-            </p> */}
           </div>
         </motion.div>
       </section>
