@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import Link from 'next/link';
 import SocialLinks from '@/components/SocialLinks';
 
 export default function Home() {
@@ -85,6 +86,22 @@ export default function Home() {
               Feel free to reach out if you'd like to collaborate, chat about ideas, or just say hello!
             </p> */}
           </div>
+        </motion.div>
+
+        {/* View Projects Button */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="text-center mt-8"
+        >
+          <Link
+            href="/projects"
+            className="inline-block px-8 py-3 bg-tea-golden-400 text-white font-semibold rounded-lg shadow-md hover:bg-tea-golden-500 transition-colors duration-300"
+          >
+            View My Projects
+          </Link>
         </motion.div>
       </section>
     </div>
