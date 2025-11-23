@@ -3,19 +3,23 @@
 import { motion } from 'framer-motion';
 import { FileText, ExternalLink, Music } from 'lucide-react';
 import AudioPlayer from './AudioPlayer';
+import ImagePreview from './ImagePreview';
 import dynamic from 'next/dynamic';
 
 // Dynamically import PDFPreview with SSR disabled to avoid DOMMatrix errors
 const PDFPreview = dynamic(() => import('./PDFPreview'), { ssr: false });
 
-export default function ProjectCard({ title, description, links }) {
+export default function ProjectCard({ title, description, links, previewMedia = [] }) {
   // Separate different types of links
   const audioLinks = links.filter(link => link.type === 'audio');
   const regularLinks = links.filter(link => link.type !== 'audio');
   const pdfLinks = links.filter(link => link.type === 'document' && link.url.toLowerCase().endsWith('.pdf'));
 
-  // Get the first PDF for preview
-  const firstPdfUrl = pdfLinks.length > 0 ? pdfLinks[0].url : null;
+  // Get preview media (either from previewMedia prop or from PDF links)
+  const previews = previewMedia.length > 0 ? previewMedia :
+    (pdfLinks.length > 0 ? [{ type: 'pdf', url: pdfLinks[0].url }] : []);
+
+  const hasPreviews = previews.length > 0;
 
   return (
     <motion.div
@@ -30,7 +34,15 @@ export default function ProjectCard({ title, description, links }) {
         {/* Left side: Content */}
         <div className="flex-1 p-6">
           <h3 className="text-2xl font-semibold text-dark-grey mb-3">{title}</h3>
-          <p className="text-gray-700 mb-4 leading-relaxed">{description}</p>
+          <div className="text-gray-700 mb-4 leading-relaxed space-y-3">
+            {Array.isArray(description) ? (
+              description.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))
+            ) : (
+              <p>{description}</p>
+            )}
+          </div>
 
           {/* Regular Links (Documents and External) */}
           {regularLinks.length > 0 && (
@@ -68,10 +80,20 @@ export default function ProjectCard({ title, description, links }) {
           )}
         </div>
 
-        {/* Right side: PDF Preview */}
-        {firstPdfUrl && (
-          <div className="lg:w-80 min-h-[300px] lg:min-h-[400px] bg-gradient-to-br from-tea-golden-50 to-tea-golden-100 p-4">
-            <PDFPreview file={firstPdfUrl} />
+        {/* Right side: Media Previews (PDFs and Images) */}
+        {hasPreviews && (
+          <div className="lg:w-80 bg-gradient-to-br from-tea-golden-50 to-tea-golden-100 p-4">
+            <div className="space-y-4">
+              {previews.map((preview, index) => (
+                <div key={index} className="w-full">
+                  {preview.type === 'pdf' ? (
+                    <PDFPreview file={preview.url} />
+                  ) : preview.type === 'image' ? (
+                    <ImagePreview src={preview.url} alt={preview.alt || `Preview ${index + 1}`} />
+                  ) : null}
+                </div>
+              ))}
+            </div>
           </div>
         )}
       </div>
